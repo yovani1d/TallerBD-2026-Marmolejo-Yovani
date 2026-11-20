@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultas y Reportes - Préstamos Tecnológicos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">Control Préstamos TI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="equipos.html">Equipos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="solicitantes.html">Solicitantes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="prestamos.html">Préstamos y Devoluciones</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="consultas.html">Consultas y Reportes</a></li>
+                </ul>
+                <a href="index.html" class="btn btn-outline-light btn-sm">Cerrar sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <h3 class="mb-3">Consultas y Seguimiento</h3>
+
+        <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#disponibles">1. Equipos Disponibles</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#activos">2. Préstamos Activos</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#vencidos">3. Préstamos Vencidos</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#historial">4. Historial por Persona / Equipo</button></li>
+        </ul>
+
+        <div class="tab-content card p-4">
+            <div class="tab-pane fade show active" id="disponibles">
+                <h5>Equipos Disponibles para Préstamo Inmediato</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr><th>ID Inventario</th><th>Categoría</th><th>Descripción / Modelo</th><th>Estado</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>INV-LAP-001</td><td>Laptops</td><td>Dell Latitude 5420 (Core i5, 16GB RAM)</td><td><span class="badge badge-disponible">Disponible</span></td></tr>
+                            <tr><td>INV-KIT-005</td><td>Kits de electrónica</td><td>Kit Arduino Mega con sensores</td><td><span class="badge badge-disponible">Disponible</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="activos">
+                <h5>Préstamos Actualmente en Curso</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr><th>Equipo</th><th>Solicitante</th><th>Departamento</th><th>Fecha Préstamo</th><th>Devolución Prevista</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>INV-PROY-003 (Proyector Epson)</td><td>Laura Méndez Ríos</td><td>Ingeniería en Sistemas</td><td>19/11/2026 09:00</td><td>20/11/2026 18:00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="vencidos">
+                <h5 class="text-danger">Préstamos con Fecha de Devolución Vencida</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr><th>Equipo</th><th>Solicitante</th><th>Fecha Límite</th><th>Días de Retraso</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>INV-RED-002 (Switch Cisco 24p)</td><td>Carlos Navarro Cruz</td><td>17/11/2026 14:00</td><td><span class="badge bg-danger">2 días vencido</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="historial">
+                <h5>Búsqueda de Historial</h5>
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="Buscar por ID de equipo (ej. INV-LAP-001) o No. empleado...">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-dark w-100">Buscar</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr><th>Fecha Préstamo</th><th>Fecha Devolución</th><th>Equipo</th><th>Solicitante</th><th>Condición Entrega</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>10/11/2026</td><td>12/11/2026</td><td>INV-LAP-001 (Dell Latitude)</td><td>Laura Méndez Ríos</td><td>Adecuada</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
