@@ -1,8 +1,8 @@
 <?php
 $host = 'localhost';
 $db   = 'db_inventario';
-$user = 'usrdb-01';
-$pass = 'm14pp';
+$user = '';
+$pass = '';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
